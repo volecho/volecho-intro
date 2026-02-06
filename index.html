@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Volecho Email Generator</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        color: #111;
+        text-align: center;
+        letter-spacing: 0.2px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 420px;
+        resize: none;
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #222;
+        background: #fafafa;
+        outline: none;
+    }
+
+    textarea:focus {
+        border-color: #000;
+        background: #fff;
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        background: #000;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 28px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+        opacity: 0.95;
+    }
+
+    button:active {
+        transform: translateY(0);
+        box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .copied {
+        font-size: 13px;
+        color: #1a7f37;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+
+    .copied.show {
+        opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+        textarea {
+            height: 360px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Volecho Email Text Generator</h2>
+
+    <textarea id="output" placeholder="Click “Generate & Copy” to create your email…"></textarea>
+
+    <div class="actions">
+        <button onclick="generateText()">Generate & Copy</button>
+        <div class="copied" id="copiedMsg">✔ Copied to clipboard</div>
+    </div>
+</div>
+
+<script>
+const intros = [
+  "Hope you're doing well — Nick here, main editor at Volecho magazine.",
+  "Hey there! Nick from Volecho magazine reaching out.",
+  "Hi! This is Nick, main editor at Volecho — great to connect with you.",
+  "Greetings from Volecho! I’m Nick, the magazine’s main editor.",
+  "Nick here from Volecho magazine — hope your week is going well.",
+  "Good day! Nick from Volecho here, thanks for sharing your music.",
+  "Hello! Nick here, main editor at Volecho — really glad I came across your work."
+];
+
+const compliments = [
+  "The way the bassline locks in with the kick gives the whole track a hypnotic drive that really stands out.",
+  "That opening guitar tone instantly sets the mood — raw, but beautifully controlled.",
+  "Your vocal delivery in the chorus feels effortless yet emotionally charged.",
+  "The subtle background synths add depth without overpowering the core of the song.",
+  "That lyrical hook stays with you long after the track ends — simple, but powerful.",
+  "The drum programming gives the track a pulse that feels alive and organic.",
+  "The production feels spacious and intimate at the same time, which is rare to pull off.",
+  "Your use of silence and space between sections is incredibly effective.",
+  "The melody feels instantly familiar while still sounding fresh.",
+  "There’s a grit in your vocal tone that gives the song real character.",
+  "The transition into the final chorus is especially striking and well-paced.",
+  "The layering in the arrangement adds richness without clutter.",
+  "Your phrasing in the verses creates a strong sense of tension and release.",
+  "The instrumental break adds a refreshing dynamic shift to the song.",
+  "The harmony choices give the track a subtle emotional lift."
+];
+
+const reasons = [
+  "We focus heavily on emotionally driven underground releases, and your track fits naturally into that space.",
+  "Our readers are always searching for artists who blend authenticity with strong songwriting, which you clearly do.",
+  "Volecho specializes in spotlighting tracks that sit just outside the mainstream — where your sound truly belongs.",
+  "We’re drawn to artists who take creative risks, and your music reflects that fearlessness.",
+  "Your sound aligns perfectly with the kind of boundary-pushing releases our audience loves discovering.",
+  "We pride ourselves on highlighting music with depth and identity, not just surface appeal — and your track delivers that.",
+  "Our platform exists for artists who care about craft as much as impact, which makes your work a great fit.",
+  "We curate music that tells a story, and your release clearly does that.",
+  "Your style resonates strongly with the underground community we serve.",
+  "We love featuring artists who feel intentional rather than formulaic, and that’s exactly what we hear in your track.",
+  "Your approach to songwriting matches the kind of thoughtful artistry Volecho champions.",
+  "We consistently support artists who prioritize expression over trends — something your music embodies."
+];
+
+function generateText() {
+  const intro = intros[Math.floor(Math.random() * intros.length)];
+  const compliment = compliments[Math.floor(Math.random() * compliments.length)];
+  const reason = reasons[Math.floor(Math.random() * reasons.length)];
+
+  const text = `Hi {ARTIST},
+
+${intro}
+
+I’ve been listening to your track "{TITLE}" and wanted to personally reach out.
+
+${compliment}
+
+At Volecho, we’re a music website and monthly print magazine dedicated to underground music and emerging releases — featuring interviews, reviews, and full album coverage.
+
+${reason}
+
+I’d love to explore featuring your release on Volecho.
+
+Looking forward to hearing from you,  
+Nick  
+Main Editor — Volecho Magazine`;
+
+  const textarea = document.getElementById("output");
+  textarea.value = text;
+  textarea.select();
+  document.execCommand("copy");
+
+  const msg = document.getElementById("copiedMsg");
+  msg.classList.add("show");
+  setTimeout(() => msg.classList.remove("show"), 2000);
+}
+</script>
+
+</body>
+</html>
